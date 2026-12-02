@@ -1,24 +1,36 @@
 {
   "manifest_version": 3,
   "name": "Dracula Pro Inspired",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "Deep obsidian-violet browser theme matching Dracula Pro Inspired.",
   "theme": {
+    "images": {
+      "theme_ntp_background": "images/ntp_bg.png"
+    },
+    "properties": {
+      "ntp_background_alignment": "center",
+      "ntp_background_repeat": "no-repeat"
+    },
     "colors": {
-      "frame": [26, 25, 35],
-      "frame_inactive": [21, 20, 28],
-      "frame_incognito": [21, 20, 28],
-      "frame_incognito_inactive": [21, 20, 28],
-      "toolbar": [42, 41, 56],
+      "frame": [21, 20, 28],
+      "frame_inactive": [18, 17, 24],
+      "frame_incognito": [18, 17, 24],
+      "frame_incognito_inactive": [15, 14, 20],
+      "toolbar": [34, 33, 44],
       "tab_text": [248, 248, 242],
-      "tab_background_text": [210, 206, 230],
-      "tab_background_text_inactive": [168, 162, 198],
-      "bookmark_text": [248, 248, 242],
-      "ntp_background": [34, 33, 44],
+      "tab_background_text": [186, 180, 214],
+      "tab_background_text_inactive": [140, 131, 189],
+      "bookmark_text": [224, 220, 240],
+      "toolbar_button_icon": [224, 220, 240],
+      "ntp_background": [21, 20, 28],
+      "ntp_header": [34, 33, 44],
       "ntp_text": [248, 248, 242],
       "ntp_link": [189, 147, 249],
-      "omnibox_background": [26, 25, 35],
+      "omnibox_background": [21, 20, 28],
       "omnibox_text": [248, 248, 242]
+    },
+    "tints": {
+      "buttons": [0.74, 0.22, 0.94]
     }
   }
 }
