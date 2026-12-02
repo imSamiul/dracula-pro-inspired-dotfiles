@@ -1,0 +1,142 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "blocks": [
+    {
+      "alignment": "right",
+      "segments": [
+        {
+          "background": "#2A2938",
+          "foreground": "#50FA7B",
+          "leading_diamond": "",
+          "options": {
+            "style": "folder"
+          },
+          "style": "diamond",
+          "template": " {{ .Path }}",
+          "trailing_diamond": "",
+          "type": "path"
+        },
+        {
+          "background": "#2A2938",
+          "foreground": "#8BE9FD",
+          "leading_diamond": " ",
+          "options": {
+            "branch_icon": ""
+          },
+          "style": "diamond",
+          "template": "{{ .HEAD }}",
+          "trailing_diamond": "",
+          "type": "git"
+        },
+        {
+          "background": "#2A2938",
+          "foreground": "#F1FA8C",
+          "leading_diamond": " ",
+          "options": {
+            "fetch_version": false
+          },
+          "style": "diamond",
+          "template": "{{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }}{{ end }}",
+          "trailing_diamond": "",
+          "type": "python"
+        },
+        {
+          "background": "#2A2938",
+          "foreground": "#8BE9FD",
+          "leading_diamond": " ",
+          "options": {
+            "fetch_version": false
+          },
+          "style": "diamond",
+          "template": "{{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}",
+          "trailing_diamond": "",
+          "type": "go"
+        },
+        {
+          "background": "#2A2938",
+          "foreground": "#50FA7B",
+          "leading_diamond": " ",
+          "options": {
+            "fetch_version": false
+          },
+          "style": "diamond",
+          "template": "{{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }}",
+          "trailing_diamond": "",
+          "type": "node"
+        },
+        {
+          "background": "#2A2938",
+          "foreground": "#FF5555",
+          "leading_diamond": " ",
+          "options": {
+            "fetch_version": false
+          },
+          "style": "diamond",
+          "template": "{{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}",
+          "trailing_diamond": "",
+          "type": "ruby"
+        },
+        {
+          "background": "#2A2938",
+          "foreground": "#FF5555",
+          "leading_diamond": " ",
+          "options": {
+            "fetch_version": false
+          },
+          "style": "diamond",
+          "template": "{{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}",
+          "trailing_diamond": "",
+          "type": "java"
+        },
+        {
+          "background": "#2A2938",
+          "foreground": "#BD93F9",
+          "leading_diamond": " ",
+          "options": {
+            "fetch_version": false
+          },
+          "style": "diamond",
+          "template": "{{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}",
+          "trailing_diamond": "",
+          "type": "julia"
+        },
+        {
+          "background": "#2A2938",
+          "foreground": "#BD93F9",
+          "foreground_templates": [
+            "{{if eq \"Charging\" .State.String}}#8BE9FD{{end}}",
+            "{{if eq \"Discharging\" .State.String}}#FF5555{{end}}",
+            "{{if eq \"Full\" .State.String}}#50FA7B{{end}}"
+          ],
+          "leading_diamond": " ",
+          "options": {
+            "charged_icon": "● ",
+            "charging_icon": "⇡ ",
+            "discharging_icon": "⇣ "
+          },
+          "style": "diamond",
+          "template": "{{ if not .Error }}{{ .Icon }}{{ .Percentage }}{{ end }}{{ .Error }}",
+          "trailing_diamond": "",
+          "type": "battery"
+        }
+      ],
+      "type": "rprompt"
+    },
+    {
+      "alignment": "left",
+      "segments": [
+        {
+          "background": "#2A2938",
+          "foreground": "#BD93F9",
+          "leading_diamond": "",
+          "style": "diamond",
+          "template": "{{ .UserName }} ❯",
+          "trailing_diamond": " ",
+          "type": "session"
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "version": 4
+}

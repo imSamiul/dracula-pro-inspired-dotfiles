@@ -1,0 +1,82 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "blocks": [
+    {
+      "alignment": "left",
+      "segments": [
+        {
+          "foreground": "#8BE9FD",
+          "style": "plain",
+          "template": "<#8BE9FD>┏[</>{{ .UserName }}<#8BE9FD>]</>",
+          "type": "session"
+        },
+        {
+          "foreground": "#FF79C6",
+          "options": {
+            "fetch_status": true,
+            "fetch_upstream_icon": true
+          },
+          "style": "plain",
+          "template": "<#8BE9FD>--[</>{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }}<#8BE9FD> ● </>{{ end }}{{ if .Staging.Changed }}<#8BE9FD> ● </>{{ end }}<#8BE9FD>]</>",
+          "type": "git"
+        },
+        {
+          "foreground": "#FF79C6",
+          "style": "plain",
+          "template": "<#8BE9FD>--[</>{{.Profile}}{{if .Region}}@{{.Region}}{{end}}<#8BE9FD>]</>",
+          "type": "aws"
+        },
+        {
+          "foreground": "#FF79C6",
+          "style": "plain",
+          "template": "<#8BE9FD>--[</>{{.Context}}{{if .Namespace}} :: {{.Namespace}}{{end}}<#8BE9FD>]</>",
+          "type": "kubectl"
+        },
+        {
+          "foreground": "#8BE9FD",
+          "style": "plain",
+          "template": "<#8BE9FD>[</><#8BE9FD>]</>",
+          "type": "root"
+        },
+        {
+          "foreground": "#8BE9FD",
+          "style": "plain",
+          "template": "<#8BE9FD>[x</>{{ reason .Code }}<#8BE9FD>]</>",
+          "type": "status"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "foreground": "#8BE9FD",
+          "options": {
+            "style": "full"
+          },
+          "style": "plain",
+          "template": "<#8BE9FD>┖[</>{{ .Path }}<#8BE9FD>]</>",
+          "type": "path"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "foreground": "#8BE9FD",
+          "style": "plain",
+          "template": "  ",
+          "type": "text"
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "final_space": true,
+  "version": 4
+}

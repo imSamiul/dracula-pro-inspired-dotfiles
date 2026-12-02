@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "blocks": [
+    {
+      "alignment": "left",
+      "segments": [
+        {
+          "foreground": "#8BE9FD",
+          "options": {
+            "style": "folder"
+          },
+          "style": "plain",
+          "template": "{{ .Path }} ",
+          "type": "path"
+        },
+        {
+          "foreground": "#FF79C6",
+          "options": {
+            "branch_icon": " "
+          },
+          "style": "plain",
+          "template": "<#BD93F9>on</> {{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }}  {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }}  {{ .Staging.String }}{{ end }} ",
+          "type": "git"
+        },
+        {
+          "foreground": "#8BE9FD",
+          "style": "plain",
+          "template": "{{if .Version}}<#BD93F9>is</>  {{.Version}} {{end}}",
+          "type": "project"
+        },
+        {
+          "foreground": "#8BE9FD",
+          "options": {
+            "fetch_version": true
+          },
+          "style": "plain",
+          "template": "<#BD93F9>via</>  {{ .Full }} ",
+          "type": "node"
+        },
+        {
+          "foreground": "#FF5555",
+          "style": "plain",
+          "template": "<#BD93F9>and</>  {{.Full}} ",
+          "type": "npm"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "foreground": "#F1FA8C",
+          "style": "plain",
+          "template": "❯ ",
+          "type": "text"
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "version": 4
+}

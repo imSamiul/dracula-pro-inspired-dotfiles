@@ -1,0 +1,205 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 4,
+  "console_title_template": "{{ if or .Root .Segments.Git.RepoName }}[ {{ if .Root }}Admin{{ end }}{{ if and .Root .Segments.Git.RepoName }}@{{ end }}{{ if .Segments.Git.RepoName }}{{ .Segments.Git.RepoName }}{{ end }} ]{{ end }} {{ .Folder }}",
+  "palette": {
+    "background-color": "transparent",
+    "cloud-text-amazon": "#8BE9FD",
+    "cloud-text-azure": "#8BE9FD",
+    "cloud-text-gcp": "#8BE9FD",
+    "cloud-text-firebase": "#FFB86C",
+    "error-background": "#A33D41",
+    "error-text": "#1A1923",
+    "git-text": "#3AA058",
+    "kubernetes-text": "#FFB86C",
+    "talosctl-text": "#FFB86C",
+    "symbol-color": "#F8F8F2",
+    "timer-text": "#A33D41"
+  },
+  "blocks": [
+    {
+      "alignment": "left",
+      "newline": false,
+      "segments": [
+        {
+          "background": "p:background-color",
+          "foreground": "p:timer-text",
+          "options": {
+            "time_format": "15:04:05"
+          },
+          "style": "powerline",
+          "powerline_symbol": "",
+          "template": " <p:symbol-color></> {{ dateInZone .Format .CurrentDate \"UTC\" }} ",
+          "type": "time"
+        },
+        {
+          "background": "p:background-color",
+          "foreground": "p:kubernetes-text",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "template": "<p:symbol-color></> {{.Context}}{{if .Namespace}}  {{.Namespace}}{{end}}",
+          "type": "kubectl"
+        },
+        {
+          "background": "p:background-color",
+          "foreground": "p:talosctl-text",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "template": "<p:symbol-color>󱃾</> {{.Context}}",
+          "type": "talosctl"
+        },
+        {
+          "background": "p:background-color",
+          "foreground": "p:cloud-text-amazon",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "template": " <p:symbol-color></> {{.Profile}}{{if .Region}}  {{.Region}}{{end}}",
+          "type": "aws"
+        },
+        {
+          "background": "p:background-color",
+          "foreground": "p:cloud-text-azure",
+          "options": {
+            "source": "cli"
+          },
+          "style": "powerline",
+          "powerline_symbol": "",
+          "template": " <p:symbol-color></> {{ .Name }}",
+          "type": "az"
+        },
+        {
+          "background": "p:background-color",
+          "foreground": "p:cloud-text-azure",
+          "options": {
+            "source": "pwsh"
+          },
+          "style": "powerline",
+          "powerline_symbol": "",
+          "template": " <p:symbol-color></> (PS) {{ .Name }}",
+          "type": "az"
+        },
+        {
+          "background": "p:background-color",
+          "foreground": "p:cloud-text-gcp",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "template": " <p:symbol-color>󱇶</> {{ .Project }}",
+          "type": "gcp"
+        },
+        {
+          "background": "p:background-color",
+          "foreground": "p:cloud-text-firebase",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "template": " <p:symbol-color>󰥧</> {{ .Project }}",
+          "type": "firebase"
+        },
+        {
+          "background": "p:background-color",
+          "foreground": "p:git-text",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "template": " <p:symbol-color></> {{ .RepoName }}",
+          "type": "git"
+        },
+        {
+          "background": "p:background-color",
+          "foreground": "p:timer-text",
+          "options": {
+            "style": "austin",
+            "threshold": 1
+          },
+          "style": "powerline",
+          "powerline_symbol": "",
+          "template": " <p:symbol-color></> {{ .FormattedMs }}",
+          "type": "executiontime"
+        },
+        {
+          "background": "p:background-color",
+          "foreground": "p:symbol-color",
+          "options": {
+            "always_enabled": true
+          },
+          "style": "powerline",
+          "powerline_symbol": "",
+          "template": "{{ if eq .Code 0 }}  {{ end }}",
+          "type": "status"
+        },
+        {
+          "background": "p:error-background",
+          "foreground": "#F8F8F2",
+          "leading_diamond": " ",
+          "trailing_diamond": "",
+          "style": "diamond",
+          "template": "{{ if ne .Code 0 }}  {{ .Code }}{{ if (ne (reason .Code) (toString .Code)) }} - {{ reason .Code }}{{else}}{{ end }} {{ end }}",
+          "type": "status"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "background": "p:background-color",
+          "foreground": "p:timer-text",
+          "options": {
+            "time_format": "15:04:05"
+          },
+          "style": "powerline",
+          "powerline_symbol": "",
+          "template": " <p:symbol-color></> {{ .CurrentDate | date .Format }} ",
+          "type": "time"
+        },
+        {
+          "background": "p:background-color",
+          "foreground": "p:symbol-color",
+          "options": {
+            "folder_separator_icon": "/",
+            "style": "folder"
+          },
+          "style": "powerline",
+          "powerline_symbol": "",
+          "template": " {{ path .Path .Location }} ",
+          "type": "path"
+        },
+        {
+          "background": "p:background-color",
+          "foreground": "p:git-text",
+          "options": {
+            "fetch_status": true
+          },
+          "style": "powerline",
+          "powerline_symbol": "",
+          "template": "{{ .HEAD }}{{ if .Staging.Changed }}  {{ .Staging.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Working.Changed }}  {{ .Working.String }}{{ end }}{{ if gt .StashCount 0 }}  {{ .StashCount }}{{ end }} ",
+          "type": "git"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "background": "p:error-background",
+          "foreground": "p:background-color",
+          "style": "diamond",
+          "leading_diamond": "",
+          "trailing_diamond": "",
+          "template": "  ",
+          "type": "root"
+        },
+        {
+          "background": "p:background-color",
+          "foreground": "p:git-text",
+          "style": "plain",
+          "template": "{{ if .Root }}{{ else }}<p:symbol-color> > </>{{ end }}",
+          "type": "text"
+        }
+      ],
+      "type": "prompt"
+    }
+  ]
+}

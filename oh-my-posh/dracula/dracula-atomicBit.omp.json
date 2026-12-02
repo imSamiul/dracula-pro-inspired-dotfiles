@@ -1,0 +1,201 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "blocks": [
+    {
+      "alignment": "left",
+      "segments": [
+        {
+          "style": "plain",
+          "template": "╭─[<#F1FA8C>{{ .UserName }}</><#FF5555>@</><#50FA7B>{{ .HostName }}</>]─",
+          "type": "session"
+        },
+        {
+          "foreground": "#FF5555",
+          "style": "plain",
+          "template": "<#F8F8F2>[</>{{ .Path }}<#F8F8F2>]</>",
+          "type": "path"
+        },
+        {
+          "foreground": "#FFB86C",
+          "style": "plain",
+          "template": "<#F8F8F2>─(</>#<#F8F8F2>)</>",
+          "type": "root"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "right",
+      "segments": [
+        {
+          "foreground": "#50FA7B",
+          "options": {
+            "fetch_package_manager": true,
+            "npm_icon": " <#A33D41></> ",
+            "yarn_icon": " <#8BE9FD></>"
+          },
+          "style": "plain",
+          "template": "<#F8F8F2>(</>{{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }}<#F8F8F2>)</>",
+          "type": "node"
+        },
+        {
+          "foreground": "#F1FA8C",
+          "style": "plain",
+          "template": "<#F8F8F2>(</>{{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }}{{ end }}<#F8F8F2>)</>",
+          "type": "python"
+        },
+        {
+          "foreground": "#FF5555",
+          "style": "plain",
+          "template": "<#F8F8F2>(</>{{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}<#F8F8F2>)</>",
+          "type": "java"
+        },
+        {
+          "foreground": "#5E96A6",
+          "style": "plain",
+          "template": "<#F8F8F2>(</>{{ if .Unsupported }}{{ else }}{{ .Full }}{{ end }}<#F8F8F2>)</>",
+          "type": "dotnet"
+        },
+        {
+          "foreground": "#8BE9FD",
+          "style": "plain",
+          "template": "<#F8F8F2>(</>{{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}<#F8F8F2>)</>",
+          "type": "go"
+        },
+        {
+          "foreground": "#A3784F",
+          "style": "plain",
+          "template": "<#F8F8F2>(</>{{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}<#F8F8F2>)</>",
+          "type": "rust"
+        },
+        {
+          "foreground": "#5E96A6",
+          "style": "plain",
+          "template": "<#F8F8F2>(</>{{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}<#F8F8F2>)</>",
+          "type": "dart"
+        },
+        {
+          "foreground": "#A33D41",
+          "style": "plain",
+          "template": "<#F8F8F2>(</>{{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}<#F8F8F2>)</>",
+          "type": "angular"
+        },
+        {
+          "foreground": "#FF79C6",
+          "style": "plain",
+          "template": "<#F8F8F2>(</>{{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}<#F8F8F2>)</>",
+          "type": "aurelia"
+        },
+        {
+          "foreground": "#F8F8F2",
+          "style": "plain",
+          "template": "<#31434F>(</>{{ if .Error }}{{ .Error }}{{ else }}Nx {{ .Full }}{{ end }}<#31434F>)</>",
+          "type": "nx"
+        },
+        {
+          "foreground": "#50FA7B",
+          "style": "plain",
+          "template": "<#F8F8F2>(</>{{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}<#F8F8F2>)</>",
+          "type": "julia"
+        },
+        {
+          "foreground": "#A33D41",
+          "style": "plain",
+          "template": "<#F8F8F2>(</>{{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}<#F8F8F2>)</>",
+          "type": "ruby"
+        },
+        {
+          "foreground": "#8BE9FD",
+          "style": "plain",
+          "template": "<#F8F8F2>(</>{{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}<#F8F8F2>)</>",
+          "type": "azfunc"
+        },
+        {
+          "foreground": "#FFB86C",
+          "style": "plain",
+          "template": "<#F8F8F2>(</>{{.Profile}}{{if .Region}}@{{.Region}}{{end}}<#F8F8F2>)</>",
+          "type": "aws"
+        },
+        {
+          "foreground": "#5E96A6",
+          "style": "plain",
+          "template": "<#F8F8F2>(</>{{.Context}}{{if .Namespace}} :: {{.Namespace}}{{end}}<#F8F8F2>)</>",
+          "type": "kubectl"
+        },
+        {
+          "foreground": "#F8F8F2",
+          "options": {
+            "linux": "<#F8F8F2></>",
+            "macos": "<#F8F8F2></>",
+            "windows": "<#F8F8F2></>"
+          },
+          "style": "plain",
+          "template": "<#F8F8F2>(</>{{ if .WSL }}WSL at {{ end }}{{.Icon}}<#F8F8F2>)─</>",
+          "type": "os"
+        },
+        {
+          "foreground": "#F8F8F2",
+          "foreground_templates": [
+            "{{if eq \"Charging\" .State.String}}#8BE9FD{{end}}",
+            "{{if eq \"Discharging\" .State.String}}#F1FA8C{{end}}",
+            "{{if eq \"Full\" .State.String}}#50FA7B{{end}}"
+          ],
+          "options": {
+            "charged_icon": " ",
+            "charging_icon": " ",
+            "discharging_icon": " "
+          },
+          "style": "plain",
+          "template": "<#F8F8F2>[</>{{ if not .Error }}{{ .Icon }}{{ .Percentage }}{{ end }}{{ .Error }}%<#F8F8F2>]─</>",
+          "type": "battery"
+        },
+        {
+          "foreground": "#8BE9FD",
+          "options": {
+            "time_format": "_2,15:04"
+          },
+          "style": "plain",
+          "template": "<#F8F8F2>[</>{{ .CurrentDate | date .Format }}<#F8F8F2>]</>",
+          "type": "time"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "style": "plain",
+          "template": "╰─",
+          "type": "text"
+        },
+        {
+          "foreground": "#8BE9FD",
+          "options": {
+            "branch_icon": " ",
+            "fetch_status": true,
+            "fetch_upstream_icon": true
+          },
+          "style": "plain",
+          "template": "<#F8F8F2>[</>{{ .HEAD }}{{ if .Staging.Changed }}<#50FA7B> ● {{ .Staging.String }}</>{{ end }}{{ if .Working.Changed }}<#FFB86C> ● {{ .Working.String }}</>{{ end }}<#F8F8F2>]-</>",
+          "type": "git"
+        },
+        {
+          "foreground": "#8BE9FD",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#FF5555{{ end }}"
+          ],
+          "options": {
+            "always_enabled": true
+          },
+          "style": "plain",
+          "template": " ",
+          "type": "status"
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "version": 4
+}

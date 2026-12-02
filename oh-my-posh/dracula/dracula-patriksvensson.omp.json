@@ -1,0 +1,78 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "blocks": [
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "foreground": "#FF5555",
+          "powerline_symbol": "",
+          "style": "plain",
+          "template": " ",
+          "type": "root"
+        },
+        {
+          "foreground": "#BD93F9",
+          "options": {
+            "folder_icon": "",
+            "folder_separator_icon": "/",
+            "home_icon": "",
+            "style": "agnoster"
+          },
+          "style": "plain",
+          "template": "{{ .Path }}",
+          "type": "path"
+        },
+        {
+          "foreground": "#50FA7B",
+          "foreground_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}#F1FA8C{{ end }}",
+            "{{ if and (gt .Ahead 0) (gt .Behind 0) }}#FF5555{{ end }}",
+            "{{ if gt .Ahead 0 }}#FF5555{{ end }}",
+            "{{ if gt .Behind 0 }}#50FA7B{{ end }}"
+          ],
+          "options": {
+            "fetch_status": true,
+            "fetch_upstream_icon": true,
+            "github_icon": " "
+          },
+          "style": "plain",
+          "template": " on {{ .UpstreamIcon }}{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }}<#FF5555>  {{ .Working.String }}</>{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }}<#F1FA8C>  {{ .Staging.String }}</>{{ end }}{{ if gt .StashCount 0 }}  {{ .StashCount }}{{ end }}",
+          "type": "git"
+        },
+        {
+          "foreground": "#FF79C6",
+          "style": "plain",
+          "template": " [.NET] {{ if .Unsupported }}{{ else }}{{ .Full }}{{ end }} ",
+          "type": "dotnet"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "foreground": "#F1FA8C",
+          "options": {
+            "time_format": "15:04:05"
+          },
+          "style": "plain",
+          "template": "{{ .CurrentDate | date .Format }} ",
+          "type": "time"
+        },
+        {
+          "foreground": "#50FA7B",
+          "style": "plain",
+          "template": "❯",
+          "type": "text"
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "final_space": true,
+  "version": 4
+}

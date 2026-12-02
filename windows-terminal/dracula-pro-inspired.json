@@ -1,0 +1,42 @@
+{
+  "scheme": {
+    "name": "Dracula Pro Inspired",
+    "background": "#1A1923",
+    "foreground": "#F8F8F2",
+    "cursorColor": "#FF79C6",
+    "selectionBackground": "#3D3A4F",
+    "black": "#2A2938",
+    "red": "#FF5555",
+    "green": "#50FA7B",
+    "yellow": "#F1FA8C",
+    "blue": "#BD93F9",
+    "purple": "#FF79C6",
+    "cyan": "#8BE9FD",
+    "white": "#F8F8F2",
+    "brightBlack": "#8C83BD",
+    "brightRed": "#FF6E6E",
+    "brightGreen": "#69FF94",
+    "brightYellow": "#FFFFA5",
+    "brightBlue": "#D6ACFF",
+    "brightPurple": "#FF92DF",
+    "brightCyan": "#A4FFFF",
+    "brightWhite": "#FFFFFF"
+  },
+  "theme": {
+    "name": "Dracula Pro Inspired",
+    "tab": {
+      "background": "#22212CFF",
+      "iconStyle": "default",
+      "showCloseButton": "always",
+      "unfocusedBackground": "#1A1923FF"
+    },
+    "tabRow": {
+      "background": "#1A1923FF",
+      "unfocusedBackground": "#1A1923FF"
+    },
+    "window": {
+      "applicationTheme": "dark",
+      "useMica": false
+    }
+  }
+}

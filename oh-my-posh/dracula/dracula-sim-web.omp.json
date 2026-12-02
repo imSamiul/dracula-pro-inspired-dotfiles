@@ -1,0 +1,86 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "right",
+      "overflow": "hide",
+      "segments": [
+        {
+          "type": "executiontime",
+          "style": "powerline",
+          "foreground": "#50FA7B",
+          "template": " {{ .FormattedMs }}s <#F8F8F2></>",
+          "options": {
+            "threshold": 0,
+            "style": "dallas"
+          }
+        },
+        {
+          "type": "node",
+          "style": "powerline",
+          "foreground": "#50FA7B",
+          "template": "  {{ .Full }} "
+        },
+        {
+          "type": "npm",
+          "style": "powerline",
+          "foreground": "#FF5555",
+          "template": "<#BD93F9>and</>  {{ .Full }} "
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "overflow": "break",
+      "segments": [
+        {
+          "type": "path",
+          "style": "powerline",
+          "foreground": "#FF79C6",
+          "options": {
+            "style": "agnoster_full",
+            "home_icon": "home",
+            "folder_icon": "",
+            "folder_separator_icon": " ❯ "
+          },
+          "template": " {{ .Path }} "
+        },
+        {
+          "type": "git",
+          "style": "powerline",
+          "foreground": "#FF5555",
+          "options": {
+            "branch_icon": " "
+          },
+          "template": "({{ .HEAD }})"
+        }
+      ]
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "type": "prompt",
+      "segments": [
+        {
+          "type": "status",
+          "style": "diamond",
+          "foreground": "#8BE9FD",
+          "options": {
+            "always_enabled": true
+          },
+          "template": "<#8BE9FD>❯</>_: "
+        }
+      ]
+    }
+  ],
+  "console_title_template": "{{ .Folder }}",
+  "transient_prompt": {
+    "background": "transparent",
+    "foreground": "#FFB86C",
+    "template": "{{ .Shell }}"
+  },
+  "version": 4
+}

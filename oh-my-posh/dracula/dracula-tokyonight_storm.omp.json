@@ -1,0 +1,137 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "console_title_template": " {{ .Folder }} :: {{if .Root}}Admin{{end}}",
+  "palette": {
+    "main-bg": "#3B314E",
+    "terminal-red": "#FF5555",
+    "pistachio-green": "#F1FA8C",
+    "terminal-green": "#8BE9FD",
+    "terminal-yellow": "#FFB86C",
+    "terminal-blue": "#8BE9FD",
+    "celeste-blue": "#8BE9FD",
+    "light-sky-blue": "#8BE9FD",
+    "terminal-white": "#BD93F9",
+    "white-blue": "#BD93F9",
+    "blue-bell": "#8BE9FD",
+    "pastal-grey": "#C4C0DD",
+    "terminal-magenta": "#BD93F9",
+    "blue-black": "#7C62A3",
+    "terminal-black": "#7C62A3",
+    "t-background": "p:main-bg"
+  },
+  "blocks": [
+    {
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "background": "transparent",
+          "foreground": "p:terminal-blue",
+          "template": "➜ "
+        },
+        {
+          "type": "path",
+          "style": "plain",
+          "foreground": "p:terminal-magenta",
+          "options": {
+            "style": "folder"
+          },
+          "template": "<b>{{ .Path }}</b> <p:light-sky-blue>⚡</>"
+        },
+        {
+          "type": "git",
+          "style": "plain",
+          "foreground": "p:light-sky-blue",
+          "foreground_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}p:terminal-red{{ end }}",
+            "{{ if and (gt .Ahead 0) (gt .Behind 0)}}p:light-sky-blue {{ end }}",
+            "{{ if gt .Ahead 0 }}p:terminal-blue{{ end }}",
+            "{{ if gt .Behind 0 }}p:celeste-blue{{ end }}"
+          ],
+          "template": "({{ .HEAD}})",
+          "options": {
+            "fetch_status": true,
+            "branch_icon": " "
+          }
+        },
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "p:terminal-red",
+          "template": " "
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "right",
+      "overflow": "hide",
+      "segments": [
+        {
+          "type": "node",
+          "style": "plain",
+          "foreground": "p:pistachio-green",
+          "template": " {{ .Full }} "
+        },
+        {
+          "type": "php",
+          "style": "plain",
+          "foreground": "p:terminal-blue",
+          "template": " {{ .Full }} "
+        },
+        {
+          "type": "python",
+          "style": "plain",
+          "foreground": "p:terminal-yellow",
+          "template": " {{ .Full }}"
+        },
+        {
+          "type": "julia",
+          "style": "plain",
+          "foreground": "p:terminal-magenta",
+          "template": " {{ .Full }}"
+        },
+        {
+          "type": "ruby",
+          "style": "plain",
+          "foreground": "p:terminal-red",
+          "template": " {{ .Full}}"
+        },
+        {
+          "type": "go",
+          "style": "plain",
+          "foreground": "p:light-sky-blue",
+          "template": "ﳑ {{ .Full}}"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "foreground": "p:pistachio-green",
+          "style": "plain",
+          "template": "▶",
+          "type": "text"
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "secondary_prompt": {
+    "background": "transparent",
+    "foreground": "p:terminal-blue",
+    "template": "➜ "
+  },
+  "transient_prompt": {
+    "background": "p:t-background",
+    "foreground": "p:terminal-blue",
+    "template": "➜ "
+  },
+  "final_space": true,
+  "version": 4,
+  "terminal_background": "p:t-background"
+}
