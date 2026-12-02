@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Dracula Pro Inspired",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "description": "Deep obsidian-violet browser theme matching Dracula Pro Inspired.",
   "theme": {
     "images": {
@@ -16,6 +16,7 @@
       "frame_inactive": [18, 17, 24],
       "frame_incognito": [18, 17, 24],
       "frame_incognito_inactive": [15, 14, 20],
+      "window_control_background": [21, 20, 28],
       "toolbar": [34, 33, 44],
       "tab_text": [248, 248, 242],
       "tab_background_text": [186, 180, 214],
@@ -28,9 +29,6 @@
       "ntp_link": [189, 147, 249],
       "omnibox_background": [21, 20, 28],
       "omnibox_text": [248, 248, 242]
-    },
-    "tints": {
-      "buttons": [0.74, 0.22, 0.94]
     }
   }
 }
