@@ -3,7 +3,7 @@
   "schema": "1.4.0",
   "id": "dracula-pro-inspired",
   "name": "Dracula Pro Inspired",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Samiul",
   "description": "Deep obsidian-violet theme inspired by Dracula Pro, built on the MIT Dracula palette.",
   "license": "MIT",
@@ -103,6 +103,149 @@
     }
   },
   "components": {
+    "iconButton": {
+      "variants": {
+        "primary": {
+          "base": {
+            "orb": false,
+            "shadows": false,
+            "shadowElevation": 0,
+            "shape": "pill",
+            "background": ["linear", 135, "{vars.accentColor}", "{vars.accentBottomColor}"],
+            "foreground": "#1A1923",
+            "borderColor": "{vars.accentTopColor}",
+            "borderWidth": 1,
+            "innerGlowColor": null,
+            "bottomRimColor": null,
+            "interactionOverlay": "#00000000"
+          },
+          "states": {
+            "hovered": {
+              "background": ["linear", 135, "{vars.accentTopColor}", "{vars.accentColor}"],
+              "interactionOverlay": "#FFFFFF1A"
+            },
+            "pressed": {
+              "background": "{vars.accentBottomColor}",
+              "interactionOverlay": "#00000022"
+            }
+          }
+        },
+        "secondary": {
+          "base": {
+            "orb": false,
+            "shadows": false,
+            "shadowElevation": 0,
+            "shape": "pill",
+            "background": { "dark": "#2A2938", "light": "#EFEFF5" },
+            "foreground": { "dark": "#F8F8F2", "light": "#22212C" },
+            "borderColor": { "dark": "#3D3A4F", "light": "#D5D2E4" },
+            "borderWidth": 1,
+            "innerGlowColor": null,
+            "bottomRimColor": null,
+            "interactionOverlay": "#00000000"
+          },
+          "states": {
+            "hovered": {
+              "background": { "dark": "#3D3A4F", "light": "#E4E2EE" }
+            }
+          }
+        },
+        "quiet": {
+          "base": {
+            "orb": false,
+            "shadows": false,
+            "shadowElevation": 0,
+            "shape": "pill",
+            "background": "#00000000",
+            "foreground": { "dark": "#F8F8F2", "light": "#22212C" },
+            "innerGlowColor": null,
+            "bottomRimColor": null,
+            "interactionOverlay": "#00000000"
+          },
+          "states": {
+            "hovered": {
+              "background": "#3D3A4F55"
+            },
+            "pressed": {
+              "background": "#BD93F933"
+            }
+          }
+        },
+        "danger": {
+          "base": {
+            "orb": false,
+            "shadows": false,
+            "shadowElevation": 0,
+            "shape": "pill",
+            "background": "#FF5555",
+            "foreground": "#1A1923",
+            "innerGlowColor": null,
+            "bottomRimColor": null,
+            "interactionOverlay": "#00000000"
+          }
+        }
+      }
+    },
+    "button": {
+      "variants": {
+        "primary": {
+          "base": {
+            "shadows": false,
+            "shadowElevation": 0,
+            "shape": "{params.radius}",
+            "background": "{vars.accentColor}",
+            "foreground": "#1A1923",
+            "innerGlowColor": null,
+            "bottomRimColor": null,
+            "interactionOverlay": "#00000000"
+          },
+          "states": {
+            "hovered": {
+              "background": "{vars.accentTopColor}"
+            },
+            "pressed": {
+              "background": "{vars.accentBottomColor}"
+            }
+          }
+        },
+        "secondary": {
+          "base": {
+            "shadows": false,
+            "shadowElevation": 0,
+            "shape": "{params.radius}",
+            "background": { "dark": "#2A2938", "light": "#EFEFF5" },
+            "foreground": { "dark": "#F8F8F2", "light": "#22212C" },
+            "borderColor": { "dark": "#3D3A4F", "light": "#D5D2E4" },
+            "borderWidth": 1,
+            "innerGlowColor": null,
+            "bottomRimColor": null,
+            "interactionOverlay": "#00000000"
+          },
+          "states": {
+            "hovered": {
+              "background": { "dark": "#3D3A4F", "light": "#E4E2EE" }
+            }
+          }
+        },
+        "quiet": {
+          "base": {
+            "shadows": false,
+            "shadowElevation": 0,
+            "shape": "{params.radius}",
+            "background": "#00000000",
+            "foreground": { "dark": "#F8F8F2", "light": "#22212C" },
+            "innerGlowColor": null,
+            "bottomRimColor": null,
+            "interactionOverlay": "#00000000"
+          },
+          "states": {
+            "hovered": {
+              "background": "#3D3A4F55"
+            }
+          }
+        }
+      }
+    },
     "mediaCard": {
       "variants": {
         "root": {
