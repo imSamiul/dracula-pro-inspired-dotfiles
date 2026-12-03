@@ -1,0 +1,179 @@
+{
+  "$schema": "https://docs.spotube.org/schemas/theme/1.json",
+  "schema": "1.4.0",
+  "id": "dracula-pro-inspired",
+  "name": "Dracula Pro Inspired",
+  "version": "1.0.0",
+  "author": "Samiul",
+  "description": "Deep obsidian-violet theme inspired by Dracula Pro, built on the MIT Dracula palette.",
+  "license": "MIT",
+  "logo": "logo.png",
+  "repository": "https://github.com/imSamiul/dracula-pro-inspired-dotfiles",
+  "parameters": {
+    "accent": {
+      "type": "enum",
+      "label": "Accent color",
+      "default": "purple",
+      "options": [
+        { "value": "purple", "label": "Purple", "color": "#BD93F9" },
+        { "value": "pink", "label": "Pink", "color": "#FF79C6" },
+        { "value": "cyan", "label": "Cyan", "color": "#8BE9FD" },
+        { "value": "green", "label": "Green", "color": "#50FA7B" },
+        { "value": "orange", "label": "Orange", "color": "#FFB86C" }
+      ]
+    },
+    "radius": {
+      "type": "number",
+      "label": "Corner radius",
+      "default": 10,
+      "min": 0,
+      "max": 16,
+      "step": 2
+    }
+  },
+  "vars": {
+    "accentColor": {
+      "type": "color",
+      "value": [
+        "match",
+        "{params.accent}",
+        {
+          "purple": "#BD93F9",
+          "pink": "#FF79C6",
+          "cyan": "#8BE9FD",
+          "green": "#50FA7B",
+          "orange": "#FFB86C"
+        }
+      ]
+    },
+    "accentTopColor": {
+      "type": "color",
+      "value": ["lighten", "{vars.accentColor}", 0.08]
+    },
+    "accentBottomColor": {
+      "type": "color",
+      "value": ["darken", "{vars.accentColor}", 0.12]
+    }
+  },
+  "tokens": {
+    "surface": {
+      "shadows": false,
+      "glow": false
+    },
+    "interaction": {
+      "lighting": false,
+      "hover": "#3D3A4F44",
+      "press": "#BD93F933"
+    },
+    "shape": {
+      "small": "{params.radius}",
+      "medium": "{params.radius}",
+      "large": 14
+    },
+    "app": {
+      "background": {
+        "dark": ["linear", 180, "#22212C", "#1A1923"],
+        "light": "#F8F8F2"
+      },
+      "panel": {
+        "dark": "#1A1923",
+        "light": "#EFEFF5"
+      },
+      "bevel": {
+        "dark": "#2A2938",
+        "light": "#E4E2EE"
+      }
+    },
+    "color": {
+      "background": { "dark": "#22212C", "light": "#F8F8F2" },
+      "surface": { "dark": "#1A1923", "light": "#EFEFF5" },
+      "raised": { "dark": "#2A2938", "light": "#FFFFFF" },
+      "inset": { "dark": "#15141C", "light": "#E4E2EE" },
+      "text": { "dark": "#F8F8F2", "light": "#22212C" },
+      "muted": { "dark": "#8C83BD", "light": "#625B88" },
+      "border": { "dark": "#2E2C3D", "light": "#D5D2E4" },
+      "highlight": { "dark": "#3D3A4F", "light": "#E2D9F9" },
+      "accent": "{vars.accentColor}",
+      "accentTop": "{vars.accentTopColor}",
+      "accentBottom": "{vars.accentBottomColor}",
+      "onAccent": "#1A1923",
+      "success": "#50FA7B",
+      "danger": "#FF5555",
+      "scrim": "#15141CCC"
+    }
+  },
+  "components": {
+    "mediaCard": {
+      "variants": {
+        "root": {
+          "base": {
+            "background": { "dark": "#1A1923", "light": "#FFFFFF" },
+            "highlightBackground": { "dark": "#2A2938", "light": "#EFEFF5" },
+            "borderColor": { "dark": "#2E2C3D", "light": "#D5D2E4" },
+            "borderWidth": 1,
+            "shape": "{params.radius}"
+          }
+        }
+      }
+    },
+    "floatingPlayer": {
+      "variants": {
+        "root": {
+          "base": {
+            "background": { "dark": "#1A1923", "light": "#FFFFFF" },
+            "borderColor": { "dark": "#2E2C3D", "light": "#D5D2E4" },
+            "borderWidth": 1,
+            "shape": "{params.radius}"
+          }
+        }
+      }
+    },
+    "largePlayer": {
+      "variants": {
+        "root": {
+          "base": {
+            "tint": { "dark": "#1A1923E6", "light": "#F8F8F2E6" }
+          }
+        },
+        "transport": {
+          "base": {
+            "activeTint": "{vars.accentColor}",
+            "inactiveTint": { "dark": "#8C83BD", "light": "#625B88" }
+          }
+        }
+      }
+    },
+    "trackList": {
+      "variants": {
+        "row": {
+          "base": {
+            "background": "#00000000"
+          },
+          "states": {
+            "selected": {
+              "selectedBackground": "#BD93F922"
+            }
+          }
+        }
+      }
+    },
+    "lyricsLine": {
+      "variants": {
+        "root": {
+          "states": {
+            "selected": {
+              "textStyle": {
+                "color": "{vars.accentColor}"
+              }
+            },
+            "disabled": {
+              "textStyle": {
+                "color": { "dark": "#8C83BD", "light": "#625B88" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
